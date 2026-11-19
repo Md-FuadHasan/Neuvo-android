@@ -1,0 +1,68 @@
+{
+  "packageId": "com.rubaiyatit.neuvopay",
+  "host": "studio--fiscal-flow-rv9c0.us-central1.hosted.app",
+  "name": "NeuvoPay — Personal Finance",
+  "launcherName": "NeuvoPay",
+  "display": "standalone",
+  "themeColor": "#5B46F6",
+  "themeColorDark": "#0B0F1A",
+  "navigationColor": "#F6F7FB",
+  "navigationColorDark": "#0B0F1A",
+  "navigationDividerColor": "#E2E5EE",
+  "navigationDividerColorDark": "#1F2937",
+  "backgroundColor": "#F6F7FB",
+  "enableNotifications": true,
+  "startUrl": "/?source=pwa",
+  "iconUrl": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/icons/pwa-512x512.png",
+  "maskableIconUrl": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/icons/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "neuvopay-upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "shortName": "Dashboard",
+      "url": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/dashboard",
+      "chosenIconUrl": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/icons/pwa-192x192.png"
+    },
+    {
+      "name": "Log Expense",
+      "shortName": "Expenses",
+      "url": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/expenses",
+      "chosenIconUrl": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/icons/pwa-192x192.png"
+    },
+    {
+      "name": "Add Income",
+      "shortName": "Income",
+      "url": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/income",
+      "chosenIconUrl": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/icons/pwa-192x192.png"
+    },
+    {
+      "name": "Savings Goals",
+      "shortName": "Savings",
+      "url": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/savings",
+      "chosenIconUrl": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/icons/pwa-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://studio--fiscal-flow-rv9c0.us-central1.hosted.app/",
+  "minSdkVersion": 29,
+  "orientation": "portrait"
+}

@@ -1,30 +1,25 @@
 import * as React from 'react';
+import { cn } from '@/lib/utils';
 
-export function MobileLogo(props: React.SVGProps<SVGSVGElement>) {
+export function MobileLogo({ className }: { className?: string }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 200 50"
-      width="120"
-      height="30"
-      {...props}
+    <span
+      className={cn(
+        'inline-flex items-center gap-2 select-none whitespace-nowrap shrink-0',
+        className
+      )}
     >
-      <defs>
-        <linearGradient id="mobileGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" style={{ stopColor: 'hsl(var(--primary))', stopOpacity: 1 }} />
-          <stop offset="100%" style={{ stopColor: 'hsl(var(--accent))', stopOpacity: 1 }} />
-        </linearGradient>
-      </defs>
-      <text
-        x="10"
-        y="35"
-        fontFamily="Inter, sans-serif"
-        fontSize="30"
-        fontWeight="bold"
-        fill="url(#mobileGrad1)"
-      >
-        NeuvoPay
-      </text>
-    </svg>
+      <img
+        src="/icons/pwa-192x192.png"
+        alt="NeuvoPay"
+        width={28}
+        height={28}
+        referrerPolicy="no-referrer"
+        className="h-7 w-7 rounded-lg object-cover shadow-sm"
+      />
+      <span className="text-base font-bold tracking-tight text-foreground">
+        Neuvo<span className="text-primary">Pay</span>
+      </span>
+    </span>
   );
 }

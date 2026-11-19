@@ -1,0 +1,8 @@
+{
+  "name": "NeuvoPay",
+  "description": "Personal finance Android PWA & Play Store TWA app for tracking income, expenses, shop credit, loans, savings goals, credit coaching, and financial blueprints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

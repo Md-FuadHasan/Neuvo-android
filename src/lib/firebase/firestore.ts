@@ -572,3 +572,34 @@ export const processSavingsContribution = async (
         throw error;
     }
 }
+
+// Permanently delete all user financial data and profile document (Google Play compliance)
+export const deleteAllUserData = async (userId: string): Promise<void> => {
+    const subcollections = [
+        'income',
+        'expenses',
+        'transactions',
+        'savingsGoals',
+        'loans',
+        'purchases',
+        'financialBlueprints',
+    ];
+
+    for (const sub of subcollections) {
+        const colRef = collection(db, `users/${userId}/${sub}`);
+        const snapshot = await getDocs(colRef);
+        if (!snapshot.empty) {
+            // Firestore writeBatch supports up to 500 ops per commit
+            const docs = snapshot.docs;
+            for (let i = 0; i < docs.length; i += 450) {
+                const batch = writeBatch(db);
+                docs.slice(i, i + 450).forEach((d) => batch.delete(d.ref));
+                await batch.commit();
+            }
+        }
+    }
+
+    const userDocRef = doc(db, "users", userId);
+    await deleteDoc(userDocRef);
+};
+

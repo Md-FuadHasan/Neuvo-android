@@ -1,177 +1,283 @@
-
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Shield, TrendingUp, Zap, ArrowRight, LayoutDashboard, Target, Bot } from 'lucide-react';
-import { Logo } from '@/components/icons/logo';
 import Link from 'next/link';
 import Image from 'next/image';
-import { cn } from '@/lib/utils';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+  Target,
+  WifiOff,
+  Wallet,
+  TrendingUp,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/icons/logo';
+import { PWAInstallButton } from '@/components/pwa/pwa-install-button';
+import { StandaloneRedirect } from '@/components/pwa/standalone-redirect';
 
-const FeatureCard = ({
-  icon: Icon,
-  title,
-  description,
-  iconBg,
-}: {
-  icon: React.ElementType;
-  title: string;
-  description: string;
-  iconBg: string;
-}) => (
-  <div className="relative p-px rounded-2xl">
-    <div className="absolute inset-0 bg-gradient-to-r from-primary/50 to-accent/50 rounded-2xl opacity-20 blur-lg" />
-    <div className="relative bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl h-full p-6 text-center flex flex-col items-center">
-        <div className={cn("flex h-16 w-16 items-center justify-center rounded-2xl text-primary-foreground mb-4", iconBg)}>
-            <Icon className="h-8 w-8" />
-        </div>
-        <h3 className="text-xl font-bold text-gray-100 mb-2">{title}</h3>
-        <p className="text-gray-300 flex-1">{description}</p>
-    </div>
-  </div>
-);
+const features = [
+  {
+    icon: Wallet,
+    title: 'Unified Money Tracking',
+    description:
+      'Log cash, card, and local shop credit in seconds with clear monthly trends and clean tabular ledgers.',
+  },
+  {
+    icon: WifiOff,
+    title: 'Offline-First on Android',
+    description:
+      'Keep adding expenses, repayments, and savings goals with zero signal. Everything syncs automatically once back online.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Blueprint & Credit Coach',
+    description:
+      'Turn spending history into a practical monthly budget allocation and receive structured credit health coaching.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Private & Play Store Ready',
+    description:
+      'Per-user encrypted cloud isolation, transparent privacy policy, and instant in-app account and data deletion.',
+  },
+];
 
+const androidHighlights = [
+  {
+    icon: Smartphone,
+    title: 'Android 10 to Latest & Beyond',
+    description:
+      'Built as a modern installable PWA and Trusted Web Activity (TWA) with Material 3 bottom navigation and adaptive launcher icons.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Loans & Local Shop Credit',
+    description:
+      'Track partial installments for borrowed loans and neighborhood store credit with atomic balance updates.',
+  },
+  {
+    icon: Target,
+    title: 'Visual Savings Goals & PDF Export',
+    description:
+      'Set target deadlines, contribute directly from your ledger, and generate clean PDF financial statements offline.',
+  },
+];
 
 export default function LandingPage() {
   return (
-    <div
-      className="relative flex min-h-screen flex-col text-gray-100 overflow-x-hidden animate-gradient-move"
-      style={{
-        background: 'linear-gradient(135deg, #0f0c29, #302b63, #24243e, #4a00e0, #8e2de2, #000000)',
-        backgroundSize: '400% 400%',
-      }}
-    >
-      <header className="sticky top-0 z-50 bg-transparent backdrop-blur-md bg-black/20">
-        <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
-          <Link href="/">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
+      {/* Automatically route installed Android PWA / TWA users straight to Dashboard or Sign In */}
+      <StandaloneRedirect />
+
+      {/* 3-Zone Top Bar Contract */}
+      <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md pt-safe">
+        <div className="mx-auto max-w-7xl flex h-16 items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="whitespace-nowrap shrink-0">
             <Logo />
           </Link>
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" asChild className="hover:bg-white/10 hover:text-white rounded-full">
-              <Link href="/signin">Sign In</Link>
-            </Button>
-            <Button asChild className="bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90 transition-opacity rounded-full">
-              <Link href="/signup">Get Started Free</Link>
+
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+            <a
+              href="#features"
+              className="hover:text-foreground transition-colors whitespace-nowrap shrink-0"
+            >
+              Features
+            </a>
+            <a
+              href="#android"
+              className="hover:text-foreground transition-colors whitespace-nowrap shrink-0"
+            >
+              Android App
+            </a>
+            <Link
+              href="/privacy-policy"
+              className="hover:text-foreground transition-colors whitespace-nowrap shrink-0"
+            >
+              Privacy
+            </Link>
+            <Link
+              href="/signin"
+              className="hover:text-foreground transition-colors whitespace-nowrap shrink-0"
+            >
+              Sign In
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              asChild
+              className="min-h-[40px] rounded-xl px-4 whitespace-nowrap shrink-0"
+            >
+              <Link href="/signup">Get Started</Link>
             </Button>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 z-10">
-        <section className="container mx-auto px-4 py-24 text-center md:px-6 md:py-40">
-           <div className="mb-4 inline-flex items-center justify-center rounded-full bg-primary/10 px-4 py-1 text-sm font-medium text-primary border border-primary/30">
-            <span className="relative flex h-3 w-3 mr-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-            </span>
-            Free Forever. No Hidden Fees.
-          </div>
-          <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
-            Financial Clarity for Modern Life.
-          </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-gray-300">
-            NeuvoPay is the all-in-one solution for tracking income, managing expenses, and achieving your savings goals with AI-powered insights. Take control of your money today.
-          </p>
-          <div className="mt-8 flex justify-center gap-4">
-            <Button size="lg" asChild className="bg-gradient-to-r from-primary to-accent text-primary-foreground hover:opacity-90 transition-opacity rounded-full text-lg px-8 py-6 shadow-lg shadow-primary/30">
-              <Link href="/signup">Create Your Free Account <ArrowRight className="ml-2 h-5 w-5" /></Link>
-            </Button>
-          </div>
-        </section>
+      <main className="flex-1">
+        {/* Hero Split Section */}
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
+              <p className="text-sm font-semibold text-primary">
+                Personal Finance · Built for Android &amp; Web
+              </p>
 
-        <section className="container mx-auto px-4 pb-20 md:px-6 md:pb-24">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">Why Choose NeuvoPay?</h2>
-            <p className="mt-3 text-lg text-gray-400">Powered by Rubaiyat IT Solution</p>
-          </div>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-             <FeatureCard
-                icon={Zap}
-                title="Effortless Tracking"
-                description="Log income and expenses in seconds. See where your money goes with intuitive charts."
-                iconBg="bg-gradient-to-br from-blue-400 to-blue-600"
-              />
-              <FeatureCard
-                icon={Bot}
-                title="AI-Powered Budgets"
-                description="Let our smart AI analyze your habits and create a personalized budget just for you."
-                 iconBg="bg-gradient-to-tr from-purple-400 to-purple-600"
-              />
-              <FeatureCard
-                icon={Target}
-                title="Goal-Oriented Savings"
-                description="Set savings goals and track your progress visually. Achieve your dreams faster."
-                 iconBg="bg-gradient-to-bl from-teal-400 to-teal-600"
-              />
-              <FeatureCard
-                icon={Shield}
-                title="Secure & Private"
-                description="Your financial data is encrypted and secure. We value your privacy above all."
-                 iconBg="bg-gradient-to-tl from-pink-400 to-pink-600"
-              />
-          </div>
-        </section>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground text-balance leading-[1.08]">
+                Financial clarity that works everywhere, even offline.
+              </h1>
 
-        <section className="bg-black/20 backdrop-blur-sm py-20 md:py-24">
-            <div className="container mx-auto px-4 md:px-6">
-                 <div className="text-center mb-16">
-                    <h2 className="text-4xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">One App to Rule Your Finances</h2>
-                    <p className="mt-3 text-lg text-gray-400">NeuvoPay brings all your financial tools into one place.</p>
-                </div>
-                
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
-                    <div className="relative">
-                       <div className="absolute -inset-2 bg-gradient-to-r from-primary to-accent rounded-xl opacity-30 blur-2xl"></div>
-                       <Image 
-                         src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=815&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                         alt="NeuvoPay Dashboard" 
-                         width={1200}
-                         height={800}
-                         className="relative rounded-xl shadow-2xl shadow-primary/20 border-2 border-primary/30"
-                         data-ai-hint="dashboard analytics"
-                        />
-                    </div>
-                    <div className="space-y-8">
-                        <div className="flex items-start gap-4">
-                            <div className="p-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-primary-foreground"><LayoutDashboard className="h-6 w-6"/></div>
-                            <div>
-                                <h3 className="text-xl font-bold">All-in-One Dashboard</h3>
-                                <p className="text-gray-400 mt-1">Get a bird's eye view of your income, expenses, savings, and loans. Make informed decisions with our comprehensive financial summary.</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                             <div className="p-3 bg-gradient-to-r from-green-400 to-blue-500 rounded-full text-primary-foreground"><TrendingUp className="h-6 w-6"/></div>
-                            <div>
-                                <h3 className="text-xl font-bold">Detailed Transactions</h3>
-                                <p className="text-gray-400 mt-1">Easily track every dollar. Categorize your income and expenses to understand your spending habits and find opportunities to save.</p>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                             <div className="p-3 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full text-primary-foreground"><CheckCircle className="h-6 w-6"/></div>
-                            <div>
-                                <h3 className="text-xl font-bold">Achieve Your Goals</h3>
-                                <p className="text-gray-400 mt-1">From a dream vacation to a down payment, set savings goals and stay motivated by visualizing your progress every step of the way.</p>
-                            </div>
-                        </div>
-                         <div className="flex items-start gap-4">
-                             <div className="p-3 bg-gradient-to-r from-pink-500 to-red-500 rounded-full text-primary-foreground"><Bot className="h-6 w-6"/></div>
-                            <div>
-                                <h3 className="text-xl font-bold">Smart AI Planner</h3>
-                                <p className="text-gray-400 mt-1">Leverage the power of AI to get personalized budget recommendations and actionable insights to improve your financial health.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+              <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed">
+                Track income, expenses, local shop credit, loans, and savings goals in one fast Android-ready workspace with instant local caching and cloud sync.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <Button
+                  size="lg"
+                  asChild
+                  className="min-h-[48px] rounded-xl px-6 text-base font-semibold whitespace-nowrap shrink-0"
+                >
+                  <Link href="/signup">
+                    Create Free Account
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+
+                <PWAInstallButton
+                  variant="outline"
+                  size="lg"
+                  showManualFallback={true}
+                  label="Install Android App"
+                  className="min-h-[48px] rounded-xl px-6 text-base font-medium"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  Free to use
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>Android 10 to latest</span>
+                <span aria-hidden="true">·</span>
+                <span>Offline IndexedDB sync</span>
+              </div>
             </div>
+
+            <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[360px] rounded-3xl overflow-hidden border border-border bg-card shadow-neumorphic">
+              <Image
+                src="/images/neuvopay-hero.jpg"
+                alt="NeuvoPay personal finance dashboard on an Android smartphone"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                referrerPolicy="no-referrer"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </section>
 
+        {/* Core Capabilities */}
+        <section
+          id="features"
+          className="border-t border-border bg-card/50 py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl space-y-2 mb-12">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-balance">
+                Everything you need to stay ahead of every dollar
+              </h2>
+              <p className="text-muted-foreground text-base">
+                Designed for daily speed on mobile screens and full analytical clarity on desktop.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {features.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl bg-card p-6 shadow-neumorphic flex flex-col gap-4"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-base font-semibold text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Android-First Architecture Highlight */}
+        <section id="android" className="py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-5 space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-balance">
+                  Crafted for one-handed Android use
+                </h2>
+                <p className="text-muted-foreground leading-relaxed">
+                  Install NeuvoPay straight to your home screen or package it via Google Play Trusted Web Activity. Enjoy thumb-zone navigation, light and dark mode synced with your Android status bar, and reliable offline persistence.
+                </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <Button asChild className="min-h-[44px] rounded-xl">
+                    <Link href="/signin">Sign In to Workspace</Link>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 divide-y divide-border rounded-2xl bg-card shadow-neumorphic">
+                {androidHighlights.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="flex items-start gap-4 p-5 sm:p-6">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="text-base font-semibold text-foreground">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-white/10 z-10 bg-black/30 backdrop-blur-sm">
-        <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 md:flex-row md:px-6">
-          <p className="text-sm text-gray-400">&copy; {new Date().getFullYear()} NeuvoPay by Rubaiyat IT Solution. All rights reserved.</p>
-          <div className="flex gap-4">
-             <Link href="#" className="text-sm text-gray-400 hover:text-white hover:underline">Privacy Policy</Link>
-             <Link href="#" className="text-sm text-gray-400 hover:text-white hover:underline">Terms of Service</Link>
+      <footer className="border-t border-border bg-card/60">
+        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-8 sm:px-6 lg:px-8">
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            &copy; {new Date().getFullYear()} NeuvoPay by Rubaiyat IT Solution. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center gap-5 text-xs sm:text-sm text-muted-foreground">
+            <Link href="/privacy-policy" className="hover:text-foreground transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-foreground transition-colors">
+              Terms of Service
+            </Link>
+            <Link href="/delete-account" className="hover:text-foreground transition-colors">
+              Delete Account
+            </Link>
           </div>
         </div>
       </footer>

@@ -5,3 +5,31 @@ runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
   maxInstances: 1
+
+env:
+  # Stored securely in Google Cloud Secret Manager (never hardcode the key here).
+  # Create with: firebase apphosting:secrets:set GEMINI_API_KEY
+  - variable: GEMINI_API_KEY
+    secret: GEMINI_API_KEY
+    availability:
+      - RUNTIME
+
+  # Public HTTPS domain where NeuvoPay is deployed
+  - variable: NEXT_PUBLIC_APP_URL
+    value: https://studio--fiscal-flow-rv9c0.us-central1.hosted.app
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # Android Play Store Application ID
+  - variable: ANDROID_PACKAGE_NAME
+    value: com.rubaiyatit.neuvopay
+    availability:
+      - RUNTIME
+
+  # Comma-separated SHA-256 certificate fingerprints from Bubblewrap & Google Play App Signing
+  - variable: ANDROID_SHA256_CERT_FINGERPRINTS
+    value: ""
+    availability:
+      - RUNTIME
+
